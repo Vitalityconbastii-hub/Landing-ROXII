@@ -1,0 +1,1300 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roxana Jara | Emprendedora Digital</title>
+    <meta name="description" content="Aprende a utilizar herramientas digitales, modelos de negocio y estrategias online para desarrollar nuevas posibilidades de ingresos con mayor libertad e independencia.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+
+    <style>
+        /* =========================================
+           VARIABLES Y CONFIGURACIÓN BASE
+           ========================================= */
+        :root {
+            --color-bg-main: #FCFAEF; /* Blanco cálido */
+            --color-bg-alt: #F4EFE6; /* Crema/Beige claro */
+            --color-bg-darker: #EAE3D6; /* Nude */
+            --color-accent: #C4A77D; /* Dorado suave / Champagne */
+            --color-accent-hover: #b09166;
+            --color-text-dark: #38332D;
+            --color-text-light: #6B635A;
+            --color-white: #FFFFFF;
+            
+            --font-serif: 'Playfair Display', serif;
+            --font-sans: 'Montserrat', sans-serif;
+            
+            --transition: all 0.3s ease;
+            --shadow-soft: 0 10px 30px rgba(56, 51, 45, 0.05);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            /* Scroll behavior se maneja ahora con JS para compatibilidad total en iOS/iPad */
+            scroll-behavior: auto; 
+        }
+
+        body {
+            font-family: var(--font-sans);
+            color: var(--color-text-dark);
+            background-color: var(--color-bg-main);
+            line-height: 1.7;
+            font-size: 16px;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, .font-serif {
+            font-family: var(--font-serif);
+            font-weight: 400;
+            line-height: 1.3;
+        }
+
+        p {
+            color: var(--color-text-light);
+            margin-bottom: 1.5rem;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .section-padding {
+            padding: 6rem 0;
+        }
+
+        /* Márgenes para que el menú no tape los títulos al navegar */
+        section {
+            scroll-margin-top: 80px; 
+        }
+
+        .text-center { text-align: center; }
+        .mb-2 { margin-bottom: 0.5rem; }
+        .mb-4 { margin-bottom: 1rem; }
+        .mb-8 { margin-bottom: 2rem; }
+        .mb-12 { margin-bottom: 3rem; }
+
+        /* =========================================
+           BOTONES Y CTAS
+           ========================================= */
+        .btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-family: var(--font-sans);
+            font-size: 0.9rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: center;
+            border: none;
+        }
+
+        .btn-primary {
+            background-color: var(--color-accent);
+            color: var(--color-white);
+            box-shadow: 0 4px 15px rgba(196, 167, 125, 0.3);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--color-accent-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(196, 167, 125, 0.4);
+            color: var(--color-white);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--color-text-dark);
+            border: 1px solid var(--color-accent);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--color-accent);
+            color: var(--color-white);
+        }
+
+        /* Botón Flotante WhatsApp */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background-color: #25D366;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+        }
+        
+        .whatsapp-float svg {
+            width: 35px;
+            height: 35px;
+            fill: currentColor;
+        }
+
+        /* =========================================
+           NAVEGACIÓN
+           ========================================= */
+        header.navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(252, 250, 239, 0.95);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            z-index: 999;
+            box-shadow: 0 1px 5px rgba(0,0,0,0.02);
+            transition: var(--transition);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+
+        .logo-area {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .logo {
+            font-family: var(--font-serif);
+            font-size: 1.5rem;
+            letter-spacing: 2px;
+            color: var(--color-text-dark);
+        }
+
+        .logo-sub {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--color-accent);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--color-text-dark);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover {
+            color: var(--color-accent);
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            background: none;
+            border: none;
+            flex-direction: column;
+            gap: 5px;
+            padding: 10px;
+            z-index: 1001; /* Siempre sobre el menú móvil */
+        }
+
+        .hamburger span {
+            display: block;
+            width: 25px;
+            height: 2px;
+            background-color: var(--color-text-dark);
+            transition: var(--transition);
+        }
+
+        /* =========================================
+           SECCIONES
+           ========================================= */
+
+        /* Hero */
+        .hero {
+            padding-top: 140px;
+            padding-bottom: 6rem;
+            background: linear-gradient(to bottom, var(--color-bg-alt), var(--color-bg-main));
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-text h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--color-text-dark);
+        }
+
+        .hero-text h1 span {
+            color: var(--color-accent);
+            font-style: italic;
+        }
+
+        .hero-text .lead {
+            font-size: 1.1rem;
+            margin-bottom: 2.5rem;
+            color: var(--color-text-light);
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .hero-image {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-image img {
+            width: 100%;
+            max-width: 480px;
+            height: 600px;
+            object-fit: cover;
+            border-radius: 20px 20px 100px 20px;
+            box-shadow: var(--shadow-soft);
+        }
+
+        /* Problema */
+        .problema-section {
+            background-color: var(--color-bg-main);
+        }
+
+        .problema-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .problema-title h2 {
+            font-size: 2.5rem;
+        }
+
+        .problema-list {
+            border-left: 2px solid var(--color-accent);
+            padding-left: 2rem;
+        }
+
+        .problema-list li {
+            margin-bottom: 1.5rem;
+            position: relative;
+            font-size: 1.05rem;
+            color: var(--color-text-light);
+        }
+
+        .problema-transition {
+            margin-top: 3rem;
+            font-size: 1.2rem;
+            font-family: var(--font-serif);
+            font-style: italic;
+            color: var(--color-text-dark);
+            text-align: center;
+            padding-top: 3rem;
+            border-top: 1px solid rgba(0,0,0,0.05);
+        }
+
+        /* Propuesta (Pilares) */
+        .propuesta-section {
+            background-color: var(--color-bg-alt);
+        }
+
+        .pilares-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3rem;
+            margin-top: 4rem;
+        }
+
+        .pilar-card {
+            text-align: center;
+            padding: 3rem 2rem;
+            background-color: var(--color-white);
+            border-radius: 10px;
+            box-shadow: var(--shadow-soft);
+            transition: var(--transition);
+        }
+
+        .pilar-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .pilar-card .icon {
+            font-family: var(--font-serif);
+            font-size: 3rem;
+            color: var(--color-accent);
+            margin-bottom: 1rem;
+            font-style: italic;
+        }
+
+        .pilar-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            font-family: var(--font-sans);
+            font-weight: 500;
+        }
+
+        /* Áreas de Aprendizaje */
+        .areas-section {
+            background-color: var(--color-bg-main);
+        }
+
+        .areas-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+
+        .area-card {
+            background-color: var(--color-bg-alt);
+            padding: 3rem;
+            border-radius: 15px;
+            border-left: 4px solid transparent;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .area-card:hover {
+            border-left-color: var(--color-accent);
+            background-color: var(--color-white);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .area-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1.5rem;
+        }
+
+        .area-card h3 {
+            font-size: 1.8rem;
+            color: var(--color-accent);
+            margin: 0;
+            padding-right: 15px;
+        }
+
+        /* Estilo para las pequeñas fotos de las áreas */
+        .area-icon-img {
+            width: 70px;
+            height: 70px;
+            object-fit: cover;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            flex-shrink: 0; /* Evita que la imagen se deforme */
+        }
+
+        .area-card ul li {
+            position: relative;
+            padding-left: 1.5rem;
+            margin-bottom: 0.8rem;
+            color: var(--color-text-light);
+            font-size: 0.95rem;
+        }
+
+        .area-card ul li::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: var(--color-accent);
+            font-size: 1.2rem;
+        }
+
+        .nota-discreta {
+            font-size: 0.8rem;
+            text-align: center;
+            margin-top: 2rem;
+            opacity: 0.7;
+        }
+
+        /* Diferenciación / Historia */
+        .diferenciacion-section {
+            background-color: var(--color-text-dark);
+            color: var(--color-bg-main);
+            text-align: center;
+        }
+
+        .diferenciacion-section h2, .diferenciacion-section h3 {
+            color: var(--color-accent);
+        }
+
+        .diferenciacion-section p {
+            color: var(--color-bg-alt);
+            opacity: 0.9;
+        }
+
+        .diferenciacion-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .tags-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+            margin: 3rem 0;
+        }
+
+        .tag {
+            border: 1px solid rgba(196, 167, 125, 0.4);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        /* Testimonios (Comunidad) */
+        .testimonios-section {
+            background-color: var(--color-bg-alt);
+        }
+
+        .testimonios-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+
+        .testimonio-card {
+            background-color: var(--color-white);
+            padding: 2.5rem;
+            border-radius: 10px;
+            box-shadow: var(--shadow-soft);
+        }
+        
+        .testimonio-card p {
+            font-style: italic;
+            font-family: var(--font-serif);
+            font-size: 1.1rem;
+            color: var(--color-text-dark);
+        }
+
+        /* Sobre Mi */
+        .sobre-mi-section {
+            background-color: var(--color-bg-main);
+        }
+
+        .sobre-mi-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: center;
+        }
+
+        .sobre-mi-img {
+            position: relative;
+            display: flex;
+            justify-content: center;
+        }
+
+        .sobre-mi-img img {
+            width: 100%;
+            max-width: 450px;
+            height: 550px;
+            object-fit: cover;
+            border-radius: 100px 20px 20px 20px;
+            box-shadow: var(--shadow-soft);
+        }
+
+        /* Proceso */
+        .proceso-section {
+            background-color: var(--color-bg-alt);
+        }
+
+        .proceso-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+
+        .paso-card {
+            padding: 2rem;
+            position: relative;
+        }
+
+        .paso-num {
+            font-family: var(--font-serif);
+            font-size: 3rem;
+            color: var(--color-accent);
+            opacity: 0.3;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        /* FAQ */
+        .faq-section {
+            background-color: var(--color-bg-main);
+        }
+
+        .faq-container {
+            max-width: 800px;
+            margin: 4rem auto 0;
+        }
+
+        .faq-item {
+            border-bottom: 1px solid rgba(0,0,0,0.1);
+            margin-bottom: 1rem;
+        }
+
+        .faq-question {
+            width: 100%;
+            text-align: left;
+            background: none;
+            border: none;
+            padding: 1.5rem 0;
+            font-family: var(--font-sans);
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: var(--color-text-dark);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .faq-question::after {
+            content: '+';
+            font-size: 1.5rem;
+            color: var(--color-accent);
+            transition: var(--transition);
+        }
+
+        .faq-item.active .faq-question::after {
+            content: '−';
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+        }
+
+        .faq-answer p {
+            padding-bottom: 1.5rem;
+        }
+
+        /* CTA Final */
+        .cta-final-section {
+            background-color: var(--color-bg-alt);
+            text-align: center;
+            padding: 8rem 0;
+        }
+
+        .cta-final-section h2 {
+            font-size: 3rem;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--color-bg-main);
+            padding: 4rem 0 2rem;
+            border-top: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .footer-grid {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+        }
+
+        .footer-links a:hover {
+            color: var(--color-accent);
+        }
+
+        .footer-legal {
+            text-align: center;
+            font-size: 0.75rem;
+            color: #999;
+            border-top: 1px solid rgba(0,0,0,0.05);
+            padding-top: 2rem;
+        }
+
+        /* =========================================
+           ANIMACIONES
+           ========================================= */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* =========================================
+           RESPONSIVE (Incluye ajustes para iPad)
+           ========================================= */
+        @media (max-width: 992px) {
+            .hero-content, .problema-grid, .sobre-mi-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-text h1 {
+                font-size: 2.8rem;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            /* Se ajustan las imágenes para que queden centradas en móviles/tabletas */
+            .hero-image {
+                order: -1; 
+                margin-bottom: 2rem;
+            }
+            
+            .hero-image img, .sobre-mi-img img {
+                height: 450px;
+                max-width: 100%;
+            }
+
+            .pilares-grid, .areas-grid, .testimonios-grid, .proceso-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .problema-list {
+                border-left: none;
+                padding-left: 0;
+                text-align: left;
+            }
+            
+            .problema-list li {
+                padding-left: 1.5rem;
+            }
+            
+            .problema-list li::before {
+                content: '•';
+                position: absolute;
+                left: 0;
+                color: var(--color-accent);
+            }
+
+            /* Menú móvil optimizado para aparecer desde tabletas hacia abajo */
+            .nav-links {
+                position: fixed;
+                top: 0;
+                left: -100%;
+                width: 100%;
+                height: 100vh;
+                background-color: rgba(252, 250, 239, 0.98);
+                flex-direction: column;
+                justify-content: center;
+                gap: 2.5rem;
+                transition: var(--transition);
+                z-index: 1000;
+            }
+
+            .nav-links.active {
+                left: 0;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .cta-final-section h2 {
+                font-size: 2rem;
+            }
+            
+            .footer-grid {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .footer-links {
+                justify-content: center;
+            }
+
+            .area-header {
+                flex-direction: row;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body id="inicio">
+
+    <!-- Navegación -->
+    <header class="navbar" id="navbar">
+        <div class="container nav-container">
+            <a href="#inicio" class="logo-area scroll-link">
+                <span class="logo">ROXANA JARA</span>
+                <span class="logo-sub">Emprendedora Digital</span>
+            </a>
+            
+            <nav class="nav-links" id="nav-links">
+                <a href="#enfoque" class="scroll-link">Mi Enfoque</a>
+                <a href="#areas" class="scroll-link">Qué Aprender</a>
+                <a href="#testimonios" class="scroll-link">Comunidad</a>
+                <a href="#faq" class="scroll-link">FAQ</a>
+                <a href="https://wa.me/message/D6M7VFFR6ZU5F1" target="_blank" class="btn btn-primary" style="padding: 0.6rem 1.5rem; font-size: 0.8rem;">Comenzar</a>
+            </nav>
+
+            <button class="hamburger" id="hamburger" aria-label="Menú">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container hero-content">
+            <div class="hero-text fade-up">
+                <h1>Construye nuevas posibilidades. <span>Diseña una vida que realmente quieras vivir.</span></h1>
+                <p class="lead">Aprende a utilizar herramientas digitales, modelos de negocio y estrategias online para desarrollar nuevas posibilidades de ingresos con mayor libertad, independencia y propósito.</p>
+                <div class="hero-buttons">
+                    <a href="https://wa.me/message/D6M7VFFR6ZU5F1" target="_blank" class="btn btn-primary">Quiero comenzar mi camino digital</a>
+                </div>
+            </div>
+            
+            <!-- FOTOGRAFÍA ROXANA (ARRIBA) -->
+            <div class="hero-image fade-up">
+                <img src="roxana-foto-1.jpg" alt="Roxana Jara">
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Conexión / Problema -->
+    <section id="enfoque" class="section-padding problema-section">
+        <div class="container">
+            <div class="problema-grid">
+                <div class="problema-title fade-up">
+                    <h2>¿Sientes que puedes construir algo más?</h2>
+                </div>
+                <div class="fade-up">
+                    <ul class="problema-list">
+                        <li>Sientes que tus ingresos están demasiado condicionados por un único empleo.</li>
+                        <li>Tu tiempo casi siempre pertenece al trabajo y te queda poco para ti o tu familia.</li>
+                        <li>Quieres emprender, pero no sabes por dónde comenzar de forma estructurada.</li>
+                        <li>Sientes interés por el mundo digital, pero te abruma la cantidad de información y opciones.</li>
+                        <li>Buscas una alternativa que se adapte a ti, no tú a ella.</li>
+                    </ul>
+                </div>
+            </div>
+            <p class="problema-transition fade-up">
+                Quizás no necesitas trabajar más. Quizás necesitas aprender nuevas formas de construir tus posibilidades.
+            </p>
+        </div>
+    </section>
+
+    <!-- Propuesta de Valor -->
+    <section class="section-padding propuesta-section">
+        <div class="container">
+            <div class="text-center mb-12 fade-up">
+                <h2>Un camino digital pensado para la vida que quieres construir</h2>
+                <p style="max-width: 600px; margin: 1rem auto 0;">Una combinación de educación, herramientas digitales aplicables y acompañamiento para avanzar con claridad.</p>
+            </div>
+            
+            <div class="pilares-grid">
+                <div class="pilar-card fade-up">
+                    <div class="icon">I</div>
+                    <h3>Aprende</h3>
+                    <p>Adquiere conocimientos y herramientas digitales prácticas y aplicables al mundo actual.</p>
+                </div>
+                <div class="pilar-card fade-up" style="transition-delay: 0.1s;">
+                    <div class="icon">II</div>
+                    <h3>Construye</h3>
+                    <p>Explora modelos de negocio y nuevas posibilidades para diversificar tus fuentes de ingresos.</p>
+                </div>
+                <div class="pilar-card fade-up" style="transition-delay: 0.2s;">
+                    <div class="icon">III</div>
+                    <h3>Avanza</h3>
+                    <p>Recibe orientación y acompañamiento constante para dar cada paso con mayor confianza.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Áreas de Aprendizaje -->
+    <section id="areas" class="section-padding areas-section">
+        <div class="container">
+            <div class="text-center mb-12 fade-up">
+                <h2>Explora tus posibilidades</h2>
+                <p>Alternativas de aprendizaje para desarrollar habilidades de alto valor.</p>
+            </div>
+
+            <div class="areas-grid">
+                
+                <!-- Área: ECOMMERCE -->
+                <div class="area-card fade-up">
+                    <div class="area-header">
+                        <h3>Comercio Electrónico</h3>
+                        <!-- FOTO ECOMMERCE -->
+                        <img src="foto-ecommerce.jpg" alt="E-commerce" class="area-icon-img">
+                    </div>
+                    <ul>
+                        <li>Creación y gestión de tiendas online.</li>
+                        <li>Modelos de e-commerce y dropshipping.</li>
+                        <li>Herramientas para desarrollar negocios digitales.</li>
+                        <li>Acceso a recursos y formación especializada.</li>
+                    </ul>
+                </div>
+                
+                <!-- Área: MERCADO FINANCIERO -->
+                <div class="area-card fade-up" style="transition-delay: 0.1s;">
+                    <div class="area-header">
+                        <h3>Mercado Financiero</h3>
+                        <!-- FOTO INVERSIONES -->
+                        <img src="foto-inversiones.jpg" alt="Mercado Financiero e Inversiones" class="area-icon-img">
+                    </div>
+                    <ul>
+                        <li>Educación sobre mercados financieros globales.</li>
+                        <li>Formación en herramientas y plataformas de inversión.</li>
+                        <li>Aprendizaje sobre análisis y estrategias.</li>
+                        <li>Desarrollo progresivo de conocimientos.</li>
+                    </ul>
+                </div>
+
+                <!-- Área: MARKETING DIGITAL -->
+                <div class="area-card fade-up">
+                    <div class="area-header">
+                        <h3>Marketing Digital</h3>
+                        <!-- FOTO MARKETING -->
+                        <img src="foto-marketing.jpg" alt="Marketing Digital" class="area-icon-img">
+                    </div>
+                    <ul>
+                        <li>Estrategias de monetización digital.</li>
+                        <li>Desarrollo de marca y presencia en redes sociales.</li>
+                        <li>Estrategias de ventas online.</li>
+                        <li>Herramientas para construir un ecosistema digital.</li>
+                    </ul>
+                </div>
+
+                <!-- Área: ACOMPAÑAMIENTO -->
+                <div class="area-card fade-up" style="transition-delay: 0.1s;">
+                    <div class="area-header">
+                        <h3>Acompañamiento y Formación</h3>
+                    </div>
+                    <ul>
+                        <li>Mentorías de desarrollo personal y mentalidad.</li>
+                        <li>Comunidad de personas con objetivos similares.</li>
+                        <li>Orientación durante todo el proceso.</li>
+                        <li>Formación práctica paso a paso.</li>
+                    </ul>
+                </div>
+
+            </div>
+            
+            <p class="nota-discreta fade-up">Estas áreas representan programas de educación y desarrollo de habilidades, no garantías de resultados económicos inmediatos.</p>
+        </div>
+    </section>
+
+    <!-- No existe un único camino -->
+    <section class="section-padding propuesta-section text-center">
+        <div class="container fade-up" style="max-width: 800px;">
+            <h2 class="mb-4">No existe un único camino</h2>
+            <p class="mb-8" style="font-size: 1.1rem;">Tu punto de partida, tus habilidades y tus objetivos son diferentes. Por eso, el primer paso no es elegir cualquier oportunidad. Es entender qué camino tiene más sentido para ti.</p>
+            <a href="https://wa.me/message/D6M7VFFR6ZU5F1" target="_blank" class="btn btn-primary">Quiero encontrar mi camino</a>
+        </div>
+    </section>
+
+    <!-- Diferenciación Personal -->
+    <section class="section-padding diferenciacion-section">
+        <div class="container">
+            <div class="diferenciacion-content fade-up">
+                <h2 class="mb-8">No se trata solamente de aprender a generar ingresos online.</h2>
+                <p style="font-size: 1.2rem; font-family: var(--font-serif); font-style: italic; margin-bottom: 2rem;">
+                    "Mi enfoque parte de una pregunta más profunda: ¿qué tipo de vida quieres construir?"
+                </p>
+                <p>
+                    Conozco el mundo laboral tradicional y también conozco la decisión de construir una alternativa diferente. Por eso mi objetivo no es simplemente enseñarte herramientas, sino acompañarte a descubrir cómo puedes utilizarlas para construir nuevas posibilidades, alineadas a lo que tú valoras.
+                </p>
+                
+                <div class="tags-container">
+                    <span class="tag">Libertad</span>
+                    <span class="tag">Independencia</span>
+                    <span class="tag">Flexibilidad</span>
+                    <span class="tag">Desarrollo Personal</span>
+                    <span class="tag">Propósito</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonios / Comunidad -->
+    <section id="testimonios" class="section-padding testimonios-section">
+        <div class="container">
+            <div class="text-center mb-12 fade-up">
+                <h2>Personas que decidieron comenzar</h2>
+                <p>Experiencias de quienes ya están construyendo sus propias alternativas.</p>
+            </div>
+
+            <div class="testimonios-grid">
+                <div class="testimonio-card fade-up">
+                    <p>"Entender que existían otras formas de hacer las cosas me dio la claridad que necesitaba. El acompañamiento ha sido fundamental para no sentirme sola en el proceso."</p>
+                    <div style="margin-top: 1.5rem; font-size: 0.85rem; color: var(--color-text-light);">— Miembro de la comunidad</div>
+                </div>
+                <div class="testimonio-card fade-up" style="transition-delay: 0.1s;">
+                    <p>"Siempre quise emprender, pero no sabía cómo. Aprender sobre e-commerce me dio las herramientas prácticas para empezar a construir algo propio con flexibilidad de tiempo."</p>
+                    <div style="margin-top: 1.5rem; font-size: 0.85rem; color: var(--color-text-light);">— Miembro de la comunidad</div>
+                </div>
+                <div class="testimonio-card fade-up" style="transition-delay: 0.2s;">
+                    <p>"Lo más valioso no es solo la información técnica, sino el cambio de mentalidad. Aprender a ver opciones donde antes solo veía un sueldo fijo ha transformado mi visión."</p>
+                    <div style="margin-top: 1.5rem; font-size: 0.85rem; color: var(--color-text-light);">— Miembro de la comunidad</div>
+                </div>
+            </div>
+            
+            <p class="nota-discreta fade-up" style="margin-top: 3rem;">
+                * Los resultados mostrados son experiencias individuales y no representan una garantía de resultados futuros. Los resultados pueden variar según la persona, sus decisiones, habilidades, dedicación y otros factores.
+            </p>
+        </div>
+    </section>
+
+    <!-- Sobre Mi -->
+    <section id="sobre-mi" class="section-padding sobre-mi-section">
+        <div class="container">
+            <div class="sobre-mi-grid">
+                
+                <!-- FOTOGRAFÍA ROXANA (ABAJO) -->
+                <div class="sobre-mi-img fade-up">
+                    <img src="roxana-foto-2.jpg" alt="Roxana Jara">
+                </div>
+                
+                <div class="fade-up">
+                    <h2 class="mb-4">Hola, soy Roxana Jara</h2>
+                    <p style="font-size: 1.1rem; color: var(--color-text-dark); margin-bottom: 1.5rem;">
+                        Soy emprendedora digital y acompaño a personas que quieren desarrollar nuevas habilidades, explorar modelos de negocio online y construir nuevas posibilidades para su futuro.
+                    </p>
+                    <p>
+                        Creo firmemente que el objetivo final no es perseguir únicamente dinero o estar hiper-ocupados. El verdadero valor de las herramientas digitales actuales es que nos permiten diseñar una vida con mayor libertad, independencia, flexibilidad y propósito.
+                    </p>
+                    <p>
+                        Mi misión es guiarte para que encuentres el camino que mejor se adapte a tu visión de vida.
+                    </p>
+                    <a href="https://wa.me/message/D6M7VFFR6ZU5F1" target="_blank" class="btn btn-secondary" style="margin-top: 1rem;">Hablemos</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Proceso -->
+    <section id="proceso" class="section-padding proceso-section">
+        <div class="container">
+            <div class="text-center mb-12 fade-up">
+                <h2>¿Cómo empezamos?</h2>
+                <p>Un proceso sencillo pensado para orientarte.</p>
+            </div>
+
+            <div class="proceso-grid text-center">
+                <div class="paso-card fade-up">
+                    <span class="paso-num">01</span>
+                    <h3 class="mb-2">Conversemos</h3>
+                    <p>Cuéntame qué estás buscando, qué te motiva y cuál es tu situación actual a través de WhatsApp.</p>
+                </div>
+                <div class="paso-card fade-up" style="transition-delay: 0.1s;">
+                    <span class="paso-num">02</span>
+                    <h3 class="mb-2">Descubramos tus opciones</h3>
+                    <p>Conoce las alternativas educativas y de negocio disponibles, y encuentra la que tenga mayor sentido para tus objetivos.</p>
+                </div>
+                <div class="paso-card fade-up" style="transition-delay: 0.2s;">
+                    <span class="paso-num">03</span>
+                    <h3 class="mb-2">Comienza tu camino</h3>
+                    <p>Recibe orientación personalizada para dar tus primeros pasos con mayor claridad y acompañamiento constante.</p>
+                </div>
+            </div>
+            
+            <div class="text-center mt-8 fade-up">
+                <a href="https://wa.me/message/D6M7VFFR6ZU5F1" target="_blank" class="btn btn-primary" style="margin-top: 2rem;">Quiero conversar por WhatsApp</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section-padding faq-section">
+        <div class="container">
+            <div class="text-center mb-8 fade-up">
+                <h2>Preguntas Frecuentes</h2>
+            </div>
+            
+            <div class="faq-container fade-up">
+                
+                <div class="faq-item">
+                    <button class="faq-question">¿Necesito experiencia previa?</button>
+                    <div class="faq-answer">
+                        <p>No necesariamente. Existen alternativas estructuradas desde cero para personas que están comenzando, así como opciones para quienes ya tienen experiencia en el mundo digital y buscan diversificar.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">¿Necesito dejar mi trabajo actual?</button>
+                    <div class="faq-answer">
+                        <p>No. Esta propuesta está diseñada como una posibilidad para que desarrolles nuevas habilidades y explores alternativas a tu propio ritmo, sin necesidad de abandonar tu empleo principal. Muchos comienzan dedicando unas pocas horas a la semana.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">¿Qué áreas específicas puedo aprender?</button>
+                    <div class="faq-answer">
+                        <p>Las áreas principales incluyen desarrollo de e-commerce, fundamentos de marketing digital, educación sobre mercados e instrumentos financieros, modelos de negocio online y, de manera transversal, desarrollo personal y mentalidad.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">¿Me garantizan determinados ingresos?</button>
+                    <div class="faq-answer">
+                        <p>No. Se trata de educación, desarrollo de habilidades y exploración de modelos de negocio. Los resultados dependen exclusivamente de la dedicación, decisiones, habilidades y constancia de cada persona. No existen garantías de ingresos fijos.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">¿Cuánto cuesta iniciar?</button>
+                    <div class="faq-answer">
+                        <p>Dado que no existe un único camino y cada persona tiene objetivos distintos, las alternativas, herramientas y condiciones se explican de forma personalizada de acuerdo a tus necesidades tras una breve conversación.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">¿Cómo sé qué alternativa es adecuada para mí?</button>
+                    <div class="faq-answer">
+                        <p>Ese es exactamente el primer paso. Te invito a enviarme un mensaje por WhatsApp. Conversaremos sobre tu punto de partida y tus intereses para orientarte de forma honesta hacia la alternativa que tenga sentido para ti.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Final -->
+    <section class="cta-final-section">
+        <div class="container fade-up">
+            <h2>Tu próxima etapa puede comenzar con una conversación.</h2>
+            <p style="font-size: 1.2rem; max-width: 600px; margin: 0 auto 3rem;">No necesitas tenerlo todo resuelto para comenzar. Solo necesitas estar dispuesto a explorar nuevas posibilidades.</p>
+            <a href="https://wa.me/message/D6M7VFFR6ZU5F1" target="_blank" class="btn btn-primary" style="font-size: 1rem; padding: 1.2rem 3rem;">Quiero comenzar mi camino digital</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <a href="#inicio" class="logo-area scroll-link">
+                    <span class="logo">ROXANA JARA</span>
+                    <span class="logo-sub">Emprendedora Digital</span>
+                </a>
+                <div class="footer-links">
+                    <a href="#inicio" class="scroll-link">Inicio</a>
+                    <a href="#enfoque" class="scroll-link">Mi enfoque</a>
+                    <a href="#areas" class="scroll-link">Áreas de aprendizaje</a>
+                    <a href="#testimonios" class="scroll-link">Testimonios</a>
+                    <a href="#faq" class="scroll-link">FAQ</a>
+                    <a href="https://wa.me/message/D6M7VFFR6ZU5F1" target="_blank">WhatsApp</a>
+                </div>
+            </div>
+            <div class="footer-legal">
+                <p style="margin-bottom: 0.5rem; color: inherit;">&copy; <span id="year"></span> Roxana Jara. Todos los derechos reservados.</p>
+                <p style="font-size: 0.7rem; max-width: 800px; margin: 0 auto; color: inherit;">
+                    Aviso Legal: La información proporcionada en este sitio web tiene fines educativos y de desarrollo personal. Las referencias a resultados o experiencias son ejemplos de la comunidad y no constituyen una promesa ni garantía de ganancias, ingresos o resultados financieros futuros. El éxito en cualquier emprendimiento digital requiere trabajo, dedicación y habilidades que varían según cada individuo.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Botón WhatsApp Flotante -->
+    <a href="https://wa.me/message/D6M7VFFR6ZU5F1" class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Contactar por WhatsApp">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/>
+        </svg>
+    </a>
+
+    <!-- JavaScript Vanilla -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // 1. Actualizar año en el footer
+            document.getElementById('year').textContent = new Date().getFullYear();
+
+            // 2. Menú Móvil
+            const hamburger = document.getElementById('hamburger');
+            const navLinks = document.getElementById('nav-links');
+            
+            hamburger.addEventListener('click', () => {
+                navLinks.classList.toggle('active');
+                
+                // Animar el ícono de hamburguesa
+                const spans = hamburger.querySelectorAll('span');
+                if (navLinks.classList.contains('active')) {
+                    spans[0].style.transform = 'rotate(45deg) translate(5px, 5px)';
+                    spans[1].style.opacity = '0';
+                    spans[2].style.transform = 'rotate(-45deg) translate(5px, -5px)';
+                } else {
+                    spans[0].style.transform = 'none';
+                    spans[1].style.opacity = '1';
+                    spans[2].style.transform = 'none';
+                }
+            });
+
+            // 3. Sistema de navegación (Smooth Scroll) compatible 100% con móviles/iPad
+            const scrollLinks = document.querySelectorAll('.scroll-link');
+            
+            scrollLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // Cerrar el menú móvil si está abierto
+                    if (navLinks.classList.contains('active')) {
+                        navLinks.classList.remove('active');
+                        const spans = hamburger.querySelectorAll('span');
+                        spans[0].style.transform = 'none';
+                        spans[1].style.opacity = '1';
+                        spans[2].style.transform = 'none';
+                    }
+                    
+                    // Obtener la sección destino
+                    const targetId = this.getAttribute('href');
+                    if(targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    
+                    if(targetElement) {
+                        // Calcular posición restando el alto del navbar (80px)
+                        const headerOffset = 80;
+                        const elementPosition = targetElement.getBoundingClientRect().top;
+                        const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+          
+                        window.scrollTo({
+                             top: offsetPosition,
+                             behavior: "smooth"
+                        });
+                    }
+                });
+            });
+
+            // 4. Acordeón FAQ
+            const faqItems = document.querySelectorAll('.faq-item');
+            
+            faqItems.forEach(item => {
+                const button = item.querySelector('.faq-question');
+                const answer = item.querySelector('.faq-answer');
+
+                button.addEventListener('click', () => {
+                    const isActive = item.classList.contains('active');
+                    
+                    // Cerrar todos
+                    faqItems.forEach(otherItem => {
+                        otherItem.classList.remove('active');
+                        otherItem.querySelector('.faq-answer').style.maxHeight = null;
+                    });
+
+                    // Si no estaba activo, abrirlo
+                    if (!isActive) {
+                        item.classList.add('active');
+                        answer.style.maxHeight = answer.scrollHeight + "px";
+                    }
+                });
+            });
+
+            // 5. Animaciones al hacer scroll (Intersection Observer)
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.15
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target); 
+                    }
+                });
+            }, observerOptions);
+
+            const fadeElements = document.querySelectorAll('.fade-up');
+            fadeElements.forEach(el => observer.observe(el));
+
+            // 6. Efecto Header al hacer scroll
+            const header = document.getElementById('navbar');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    header.style.boxShadow = '0 4px 20px rgba(0,0,0,0.05)';
+                    header.style.padding = '0';
+                } else {
+                    header.style.boxShadow = '0 1px 5px rgba(0,0,0,0.02)';
+                    header.style.padding = '5px 0';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
